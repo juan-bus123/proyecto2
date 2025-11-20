@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>{{ cancion['nombre'] }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+  <link rel="icon" href="{{ url_for('static', path='/favicon.ico') }}">
+</head>
+<body>
+  <main class="container">
+    <section class="right">
+      <!-- Botón volver -->
+      <a href="/catalogo" class="btn-volver">⬅ Volver al catálogo</a>
+      
+      <div class="detalle">
+        <!-- Imagen portada -->
+        <img src="{{ cancion['imagen'] }}" alt="{{ cancion['nombre'] }}" class="detalle-imagen">
+
+        <!-- Info canción -->
+        <h1>{{ cancion['nombre'] }}</h1>
+        <p>{{ cancion['descripcion'] }}</p>
+
+        <!-- Video embed -->
+        <div class="video-wrapper">
+          <iframe width="560" height="315"
+            src="{{ cancion['video'] }}"
+            title="Video de {{ cancion['nombre'] }}"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+
+
+

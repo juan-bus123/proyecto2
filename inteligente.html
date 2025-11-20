@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Sección Inteligente</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+</head>
+<body>
+  <a href="/" class="btn-volver">⬅ Volver al Inicio</a>
+
+  <main class="container">
+    <section class="right">
+      <h1>🤖 Sección Inteligente</h1>
+      <p>Selecciona una canción y el sistema te recomendará otra similar:</p>
+
+      <form method="post" action="/seccion-inteligente/recomendar">
+        <select name="cancion_id" required>
+          {% for c in canciones %}
+            <option value="{{ c['id'] }}">{{ c['nombre'] }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Recomendar</button>
+      </form>
+
+      {% if recomendacion %}
+        <div class="recomendacion">
+          <h2>🔎 Canción seleccionada:</h2>
+          <p><b>{{ seleccionada['nombre'] }}</b> — {{ seleccionada['descripcion'] }}</p>
+
+          <h2>🎵 Recomendación inteligente:</h2>
+          <div class="card">
+            <img src="{{ recomendacion['imagen'] }}" alt="{{ recomendacion['nombre'] }}">
+            <h3>{{ recomendacion['nombre'] }}</h3>
+            <p>{{ recomendacion['descripcion'] }}</p>
+            <a href="/cancion/{{ recomendacion['id'] }}">Ver detalle</a>
+          </div>
+        </div>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

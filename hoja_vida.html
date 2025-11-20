@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoja de Vida - Juan Esteban Bustos Rojas</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+
+<header class="header">
+    <h1>Hoja de Vida</h1>
+    <nav>
+        <a href="/">Inicio</a>
+        <a href="/catalogo">Catálogo</a>
+        <a href="/contacto">Contacto</a>
+        <a href="/mapa">Mapa</a>
+        <a href="/seccion-inteligente">IA</a>
+
+        {% if request.session.get("usuario") %}
+            {% if request.session.get("rol") == "admin" %}
+                <a href="/admin">Panel Admin</a>
+                <a href="/registrar">Registrar usuario</a>
+            {% endif %}
+            <a href="/logout">Cerrar sesión</a>
+        {% else %}
+            <a href="/login">Iniciar sesión</a>
+        {% endif %}
+    </nav>
+</header>
+
+<section class="profile">
+    <div class="profile-photo">
+        <img src="/static/fotoweb.jpg" alt="Foto de perfil">
+    </div>
+
+    <div class="profile-info">
+        <h2 class="name">Juan Esteban Bustos Rojas</h2>
+        <p class="profession">Estudiante de Ingeniería de Software</p>
+
+        <p>
+            Soy una persona responsable, comprometida y apasionada por la tecnología.
+            Me gusta aprender de manera constante y aplicar mis conocimientos en proyectos reales.
+            Este sitio web integra contenido musical, herramientas inteligentes y un enfoque 
+            social y ambiental orientado a soluciones digitales sostenibles.
+        </p>
+
+        <div class="contact-box">
+            <p><strong>Correo:</strong> juanestebanbustos.r@academia.umb.edu.co</p>
+            <p><strong>Teléfono:</strong> 3227001324</p>
+            <p><strong>Ciudad:</strong> Colombia</p>
+        </div>
+    </div>
+</section>
+
+<section class="skills">
+    <h3>Habilidades</h3>
+    <ul>
+        <li>HTML, CSS, JavaScript</li>
+        <li>Python & FastAPI</li>
+        <li>Manejo de bases de datos SQLite</li>
+        <li>Trabajo en equipo y comunicación</li>
+        <li>Diseño responsivo</li>
+        <li>Enfoque en soluciones sostenibles y amigables con el medio ambiente</li>
+    </ul>
+</section>
+
+<section class="eco-section">
+    <h3>🌱 Compromiso Ambiental</h3>
+    <p>
+        Este proyecto promueve prácticas tecnológicas sostenibles como:
+    </p>
+    <ul>
+        <li>Optimización de recursos</li>
+        <li>Uso eficiente de procesamiento</li>
+        <li>Reducción de carga de archivos innecesarios</li>
+        <li>Promoción de contenidos responsables</li>
+    </ul>
+</section>
+
+<footer class="footer">
+    <p>© 2025 - Juan Esteban Bustos Rojas</p>
+</footer>
+
+</body>
+</html>
